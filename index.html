@@ -1,0 +1,37 @@
+<script>
+        /**
+         * DEEP DIVE: URL CLEANING SCRIPT
+         * This script intercepts all clicks on header links.
+         */
+        
+        // 1. Select all the anchor tags inside the header navigation
+        const navLinks = document.querySelectorAll('header nav a');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(event) {
+                // 2. Prevent the default HTML behavior (which adds the # to the URL)
+                event.preventDefault();
+
+                // 3. Figure out which section the user wants to go to
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                // 4. Manually trigger the smooth scroll to that section
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+
+                // 5. Clean the URL using the History API.
+                // 'pushState' allows us to modify the URL without reloading the page.
+                // window.location.pathname ensures only the base path/IP is shown.
+                history.pushState("", document.title, window.location.pathname + window.location.search);
+            });
+        });
+    </script>
+<!--- make sure there is no body and closing html tag ---!>
+
+</body>
+</html>
